@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>carworld</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <h1 class="text-center text-3xl font-bold ">Car World</h1>
+    <!-- details form -->
+     
+<div class="flex m-5 justify-evenly">
+    <form class="m-10 border border-sm border-gray-100 p-8 rounded-lg shadow-lg">
+      <div class="mb-5">
+          <label for="large-input"  class="block mb-2 text-sm font-medium text-gray-900 ">enter car brand</label>
+          <input type="text" id="carname" class="block w-full p-4 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-base focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+      </div>
+      <div class="mb-5">
+          <label for="base-input"  class="block mb-2 text-sm font-medium text-gray-900 ">enter price</label>
+          <input type="text" id="carprice" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+      </div>
+      <div>
+          <label for="small-input"  class="block mb-2 text-sm font-medium text-gray-900 ">enter key</label>
+          <input type="text" id="carkey" class="block w-full p-2 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-xs focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+      </div>
+     <button  type="button" onclick="addDetails()" class="text-white bg-purple-700 hover:bg-purple-800 focus:outline-none focus:ring-4 focus:ring-purple-300 font-medium rounded-full text-sm px-5 py-2.5 text-center mb-2 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900 mt-3">submit</button>
+    
+    </form>
+    <!-- retrieve form -->
+     
+    <form class="m-10  border border-sm border-gray-100 p-8 rounded-lg shadow-lg">
+      <div class="mb-5">
+          <label for="large-input" class="block mb-2 text-sm font-medium text-gray-900 ">enter key to retrieve</label>
+          <input type="text" id="searchkey" class="block w-full p-4 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-base focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+      </div>
+      <button type="button" onclick="getDetails()" class="text-white bg-purple-700 hover:bg-purple-800 focus:outline-none focus:ring-4 focus:ring-purple-300 font-medium rounded-full text-sm px-5 py-2.5 text-center mb-2 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900">search</button>
+    <div id="result"></div>
+</form>
+    
+    <!-- deletee form -->
+     
+    <form class="m-10 border border-sm border-gray-100 p-8 rounded-lg shadow-lg " >
+      <div class="mb-5">
+          <label for="large-input" class="block mb-2 text-sm font-medium text-gray-900 ">enter key to delete</label>
+          <input type="text" id="dltkey" class="block w-full p-4 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-base focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+      </div>
+<button type="button" onclick="dltdetails()" class="text-white bg-red-700 hover:bg-red-800 focus:outline-none focus:ring-4 focus:ring-red-300 font-medium rounded-full text-sm px-5 py-2.5 text-center me-2 mb-2 dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-900">delete</button>   
+ </form>
+ 
+    
+</div>
+<div class="text-center">
+    <button type="button" id ="clearall" onclick="clearall()"      class="text-white bg-gradient-to-r from-green-400 via-green-500 to-green-600 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-green-300 dark:focus:ring-green-800 shadow-md shadow-gray-500 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2 justify-center">clear all details</button>
+    
+</div>
+
+
+
+
+<script>
+    function addDetails(){
+        
+            const car={
+                
+                name:carname.value,
+                
+                price:carprice.value,
+                
+                key :carkey.value
+            }
+            console.log(car)
+            
+            if(car.name=='' ||car.price=="" || car.key==""){
+                alert("[lease fill the form]")
+
+            }
+            else{
+                if(car.key in localStorage){
+                    alert(" already existing")
+                }
+                else{
+                    localStorage.setItem(car.key,JSON.stringify(car))
+                    alert("addedd successfully")
+                }
+            }
+            
+        }
+    function getDetails(){
+        let searchKey= searchkey.value;
+        console.log(searchKey);
+        if (searchKey in localStorage){
+            console.log("hi")
+           let carDetails = JSON.parse(localStorage.getItem(searchKey))
+            console.log(carDetails) 
+            result.innerHTML = `
+
+<div class="w-full max-w-md p-4 bg-white border border-gray-200 rounded-lg shadow-sm sm:p-8 dark:bg-gray-800 dark:border-gray-700">
+    <div class="flex items-center justify-between mb-4">
+        <h5 class="text-xl font-bold leading-none text-gray-900 dark:text-white">Employee Details</h5>
+        
+   </div>
+   <div class="flow-root">
+        <ul role="list" class="divide-y divide-gray-200 dark:divide-gray-700">
+            <li class="py-3 sm:py-4">
+                <div class="flex items-center">
+                    
+                    <div class="flex-1 min-w-0 ms-4">
+                        <p class="text-sm font-medium text-gray-900 truncate dark:text-white">
+                            ${carDetails.key}
+                        </p>
+                        
+                    </div>
+                    
+                </div>
+            </li>
+            <li class="py-3 sm:py-4">
+                <div class="flex items-center ">
+                   
+                    <div class="flex-1 min-w-0 ms-4">
+                        <p class="text-sm font-medium text-gray-900 truncate dark:text-white">
+                            ${carDetails.name}
+                        </p>
+                        
+                    </div>
+                    
+                </div>
+            </li>
+            <li class="py-3 sm:py-4">
+                <div class="flex items-center">
+                    
+                    <div class="flex-1 min-w-0 ms-4">
+                        <p class="text-sm font-medium text-gray-900 truncate dark:text-white">
+                            ${carDetails.price}
+                        </p>
+                        
+                    </div>
+                    
+                </div>
+            </li>
+        </ul>
+   </div>
+</div>`
+            
+            
+        }
+
+            }
+
+            function dltdetails(){
+                let cancelkey=dltkey.value;
+                console.log(cancelkey)
+                if(cancelkey in localStorage){
+                  localStorage.removeItem(cancelkey)
+                    console.log("hi")
+
+
+                }
+                else{
+                    alert("does not exist")
+                }
+            }
+            function clearall(){
+                localStorage.clear()
+            }
+    
+</script>
+
+
+
+</body>
+</html>
